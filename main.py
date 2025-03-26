@@ -1,13 +1,16 @@
 import album_data
+import time
 
 def main():
     #Display welcome screen
     display_welcome()
+    time.sleep(1)
 
 
     #What mood are you in? Start typing... (search bar - drop-down box)
     user_name = input("What is your name? ")
     print("Welcome to my album recommendation machine, " + user_name.title() + "!")
+    time.sleep(1)
     type = None
 
     while type == None:
@@ -18,6 +21,9 @@ def main():
             type = "genre"
         else:
             print("Please enter either mood or genre. ")
+
+    time.sleep(1)
+
 
     if type == "mood":
         target_mood = matching_mood()

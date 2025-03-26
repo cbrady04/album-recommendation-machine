@@ -5,8 +5,6 @@ def main():
     print("Welcome to ")
 
 
-
-
     #What mood are you in? Start typing... (search bar - drop-down box)
     user_name = input("What is your name? ")
     print("Welcome to my album recommendation machine, " + user_name.title() + "!")
@@ -23,54 +21,38 @@ def main():
             print("Please enter either mood or genre. ")
 
     if type == "mood":
-        moods = []
-        for album in album_data.album_data:
-            moods.append(album["Mood"])
-        print("Great! What kind of mood are you in? ")
-        found = False
-        while found != True:
-            starting = input("Enter the first few letters and I'll show you what's available... ")
-            matching_moods = []
-            for mood in moods:
-                if mood.lower().startswith(starting.lower()) and mood not in matching_moods:
-                    matching_moods.append(mood)
-                elif mood.lower() == starting.lower():
-                    target_mood = mood
-                    found = True
-                    break
-            print("Options: " + ", ".join(matching_moods))
-
-
-        matching_albums = []
+        target_mood = matching_data('mood')
         for album in album_data.album_data:
             if album["Mood"] == target_mood:
                 display_album(album["Title"], album["Genre"], album["Year"], album["Artist"])
 
-
     elif type == "genre":
-        genres = []
-        for album in album_data.album_data:
-            genres.append(album["Genre"])
-        print("Great! What kind of genre are you after? ")
-        found = False
-        while found != True:
-            starting = input("Enter the first few letters and I'll show you what's available... ")
-            matching_genres = []
-            for genre in genres:
-                if genre.lower().startswith(starting.lower()) and genre not in matching_genres:
-                    matching_genres.append(genre)
-                elif genre.lower() == starting.lower():
-                    target_genre = genre
-                    found = True
-                    break
-            print("Options: " + ",".join(matching_genres))
-
-        matching_albums = []
+        target_genre= matching_data('genre')
         for album in album_data.album_data:
             if album["Mood"] == target_genre:
                 display_album(album["Title"], album["Genre"], album["Year"], album["Artist"])
 
 
+
+
+def matching_data(type):
+    available_types = []
+    for album in album_data.album_data:
+        available_types.append(album[type.title()])
+    print("Great! What kind of " + type + " are you after? ")
+    found = False
+    while found != True:
+        starting = input("Enter the first few letters and I'll show you what's available... ")
+        matching = []
+        for type in available_types:
+            if type.lower().startswith(starting.lower()) and type not in matching:
+                matching.append(type)
+            elif type.lower() == starting.lower():
+                target = type
+                found = True
+                break
+        print("Options: " + ", ".join(matching))
+    return target
 
 def display_album(title, genre, year, artist):
     print("-------------------------")
@@ -80,11 +62,20 @@ def display_album(title, genre, year, artist):
     print("Genre: " + genre)
     print("-------------------------")
 
+def display_welcome():
+    pass
 
 
 
 
-    #Displays possible albums - with album art?
+def select_type():
+    pass
+
+
+
+
+
+
 
 
 

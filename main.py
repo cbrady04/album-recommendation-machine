@@ -2,7 +2,7 @@ import album_data
 
 def main():
     #Display welcome screen
-    print("Welcome to ")
+    display_welcome()
 
 
     #What mood are you in? Start typing... (search bar - drop-down box)
@@ -70,6 +70,7 @@ def matching_genre():
 
         print("Options: " + ", ".join(matching_genres) if matching_genres else "No matches found.")
 
+
 def display_album(title, genre, year, artist):
     print("-------------------------")
     print("Title: " + title)
@@ -79,7 +80,22 @@ def display_album(title, genre, year, artist):
     print("-------------------------")
 
 def display_welcome():
-    pass
+    print("            _ _ ")
+    print("     /\\   | | | ")
+    print("    /  \\  | | |__  _   _ _ __ ___ ")
+    print("   / /\\ \\ | | '_ \\| | | | '_ ` _ \\ ")
+    print("  / ____ \\| | |_) | |_| | | | | | |                     _       _   _ ")
+    print(" /_/    \\_\\_|_.__/ \\__,_|_| |_| |_|                    | |     | | (_)")
+    print("  _ __ ___  ___ ___  _ __ ___  _ __ ___   ___ _ __   __| | __ _| |_ _  ___  _ __")
+    print(" | '__/ _ \\/ __/ _ \\| '_ ` _ \\| '_ ` _ \\ / _ \\ '_ \\ / _` |/ _` | __| |/ _ \\| '_ ")
+    print(" | | |  __/ (_| (_) | | | | | | | | | | |  __/ | | | (_| | (_| | |_| | (_) | | | |")
+    print(" |_|  \\___|\\___\\___/|_|_|_| |_|_| |_| |_|\\___|_| |_|\\__,_|\\__,_|\\__|_|\\___/|_| |_|")
+    print("                     | |   (_) ")
+    print("  _ __ ___   __ _  ___| |__  _ _ __   ___ ")
+    print(" | '_ ` _ \\ / _` |/ __| '_ \\| | '_ \\ / _ ")
+    print(" | | | | | | (_| | (__| | | | | | | |  __/ ")
+    print(" |_| |_| |_|\\__,_|\\___|_| |_|_|_| |_|\\___| ")
+
 
 
 

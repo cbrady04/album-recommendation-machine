@@ -90,7 +90,6 @@ album_data = [
     {'#': 89, 'Year': 1997, 'Title': 'Baduizm', 'Artist': 'Erykah Badu', 'Type': 'Album', 'Rating': 4.35, 'Releases': 11, 'Genre': 'R&B', 'Mood': 'Chill'},
     {'#': 90, 'Year': 1970, 'Title': 'After the Gold Rush', 'Artist': 'Neil Young', 'Type': 'Album', 'Rating': 4.45, 'Releases': 27, 'Genre': 'Folk Rock', 'Mood': 'Reflective'},
     {'#': 91, 'Year': 1978, 'Title': 'Darkness on the Edge of Town', 'Artist': 'Bruce Springsteen', 'Type': 'Album', 'Rating': 4.15, 'Releases': 165, 'Genre': 'Rock', 'Mood': 'Angsty'},
-    {'#': 92, 'Year': 1967, 'Title': 'Axis: Bold as Love', 'Artist': 'The Jimi Hendrix Experience', 'Type': 'Album', 'Rating': 4.0, 'Releases': 42},
     {'#': 92, 'Year': 1967, 'Title': 'Axis: Bold as Love', 'Artist': 'The Jimi Hendrix Experience', 'Type': 'Album', 'Rating': 4.0, 'Releases': 42, 'Genre': 'Rock', 'Mood': 'Experimental'},
     {'#': 93, 'Year': 1997, 'Title': 'Supa Dupa Fly', 'Artist': 'Missy Misdemeanor Elliott', 'Type': 'Album', 'Rating': 3.4, 'Releases': 7, 'Genre': 'Hip Hop', 'Mood': 'Angsty'},
     {'#': 94, 'Year': 1970, 'Title': 'Fun House', 'Artist': 'The Stooges', 'Type': 'Album', 'Rating': 4.2, 'Releases': 19, 'Genre': 'Punk Rock', 'Mood': 'Angsty'},

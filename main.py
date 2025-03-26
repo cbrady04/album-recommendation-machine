@@ -11,70 +11,48 @@ def main():
     user_name = input("What is your name? ")
     print("Welcome to my album recommendation machine, " + user_name.title() + "!")
     time.sleep(1)
-    type = None
 
-    while type == None:
-        rec_input = input("Would you like me to recommend based on mood or genre? ")
-        if rec_input[0].lower() == "m":
-            type = "mood"
-        elif rec_input[0].lower() == "g":
-            type = "genre"
-        else:
-            print("Please enter either mood or genre. ")
+    rec_type = select_type()
 
     time.sleep(1)
 
-
-    if type == "mood":
-        target_mood = matching_mood()
+    if rec_type == "mood":
+        target_mood = matching_type("mood")
         for album in album_data.album_data:
             if target_mood in album["Moods"]:
                 display_album(album["Title"], album["Genre"], album["Year"], album["Artist"])
 
-    elif type == "genre":
-        target_genre= matching_genre()
+    elif rec_type == "genre":
+        target_genre = matching_type("genre")
         for album in album_data.album_data:
             if album["Genre"] == target_genre:
                 display_album(album["Title"], album["Genre"], album["Year"], album["Artist"])
 
 
-def matching_mood():
-    available_moods = []
-    for album in album_data.album_data:
-        for mood in album['Moods']:
-            if mood not in available_moods:
-                available_moods.append(mood)
+def matching_type(rec_type):
+    available_types = []
+    if rec_type == "genre":
+        for album in album_data.album_data:
+            if album['Genre'] not in available_types:
+                available_types.append(album['Genre'])
 
-    print("Great! What kind of mood are you after? ")
-
-    while True:
-        starting = input("Enter the first few letters and I'll show you what's available... ")
-        matching_moods = [mood for mood in available_moods if mood.lower().startswith(starting.lower())]
-
-        if starting.lower() in [mood.lower() for mood in available_moods]:
-            # Exact match found — return immediately
-            return next(mood for mood in available_moods if mood.lower() == starting.lower())
-
-        print("Options: " + ", ".join(matching_moods) if matching_moods else "No matches found.")
-
-
-def matching_genre():
-    available_genres = []
-    for album in album_data.album_data:
-        if album['Genre'] not in available_genres:
-            available_genres.append(album['Genre'])
+    elif rec_type == "mood":
+        for album in album_data.album_data:
+            for mood in album['Moods']:
+                if mood not in available_types:
+                    available_types.append(mood)
 
     print("Great! What kind of genre are you after? ")
 
     while True:
         starting = input("Enter the first few letters and I'll show you what's available... ")
-        matching_genres = [genre for genre in available_genres if genre.lower().startswith(starting.lower())]
+        matching_types = [rec_type for rec_type in available_types if rec_type.lower().startswith(starting.lower())]
 
-        if starting.lower() in [genre.lower() for genre in available_genres]:
+        if starting.lower() in [genre.lower() for genre in available_types]:
             # Exact match found — return immediately
-            return next(genre for genre in available_genres if genre.lower() == starting.lower())
+            return next(rec_type for rec_type in available_types if rec_type.lower() == starting.lower())
 
-        print("Options: " + ", ".join(matching_genres) if matching_genres else "No matches found.")
+        print("Options: " + ", ".join(matching_types) if matching_types else "No matches found.")
 
 
 def display_album(title, genre, year, artist):
@@ -107,14 +85,18 @@ def display_welcome():
 
 
 def select_type():
-    pass
+    rec_type = None
 
+    while rec_type == None:
+        rec_input = input("Would you like me to recommend based on mood or genre? ")
+        if rec_input[0].lower() == "m":
+            rec_type = "mood"
+        elif rec_input[0].lower() == "g":
+            rec_type = "genre"
+        else:
+            print("Please enter either mood or genre. ")
 
-
-
-
-
-
+    return rec_type
 
 
 main()

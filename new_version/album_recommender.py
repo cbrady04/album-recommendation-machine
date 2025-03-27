@@ -9,17 +9,28 @@ class AlbumRecommender:
             artist=album_info["artist"],
             year=album_info["year"],
             genre=album_info["genre"],
-            moods=album_info.get("moods")
+            moods=album_info["moods"]
         ))
 
     def get_albums(self):
         return self.albums
 
-    def mood_recommendation(self, prompt):
-        pass
-        #return matching_albums
+    def select_mood(self, prompt):
+        total_moods = list(set(mood for album_i in self.get_albums() for mood in album_i.get_moods()))
+        matching_moods = [mood for mood in total_moods if mood.lower().startswith(prompt.lower())]
+        return matching_moods
 
-    def genre_recommendation(self, prompt):
-        pass
-        #return matching_albums
+    def select_genre(self, prompt):
+        total_genres = list(set(album_i.get_genre() for album_i in self.get_albums()))
+        matching_genres = [genre for genre in total_genres if genre.lower().startswith(prompt.lower())]
+        return matching_genres
+
+    def recommend_mood(self, mood):
+        matching_albums = [album for album in self.get_albums() if mood in album.get_moods()]
+        return matching_albums
+
+    def recommend_genre(self, genre):
+        matching_albums = [album for album in self.get_albums() if genre == album.get_genre()]
+        return matching_albums
+
 

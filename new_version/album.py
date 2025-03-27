@@ -2,11 +2,10 @@ from typing import override
 
 
 class Album:
-    def __init__(self, title, artist, year, cover, genre, moods=None):
+    def __init__(self, title, artist, year, genre, moods=None):
         self.__title = title
         self.__artist = artist
         self.__year = year
-        self.__cover = cover
         self.__genre = genre
         self.__moods = moods if moods is not None else []
 
@@ -22,9 +21,6 @@ class Album:
 
     def get_year(self):
         return self.__year
-
-    def get_cover(self):
-        return self.__cover
 
     def get_genre(self):
         return self.__genre

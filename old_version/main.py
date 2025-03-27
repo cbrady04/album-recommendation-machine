@@ -1,4 +1,4 @@
-import album_data
+from new_version import album_data
 import time
 
 def main():

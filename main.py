@@ -12,21 +12,29 @@ def main():
     print("Welcome to my album recommendation machine, " + user_name.title() + "!")
     time.sleep(1)
 
-    rec_type = select_type()
+    while True:
 
-    time.sleep(1)
 
-    if rec_type == "mood":
-        target_mood = matching_type("mood")
-        for album in album_data.album_data:
-            if target_mood in album["Moods"]:
-                display_album(album["Title"], album["Genre"], album["Year"], album["Artist"])
+        rec_type = select_type()
 
-    elif rec_type == "genre":
-        target_genre = matching_type("genre")
-        for album in album_data.album_data:
-            if album["Genre"] == target_genre:
-                display_album(album["Title"], album["Genre"], album["Year"], album["Artist"])
+        time.sleep(1)
+
+        if rec_type == "mood":
+            target_mood = matching_type("mood")
+            for album in album_data.album_data:
+                if target_mood in album["Moods"]:
+                    display_album(album["Title"], album["Genre"], album["Year"], album["Artist"])
+
+        elif rec_type == "genre":
+            target_genre = matching_type("genre")
+            for album in album_data.album_data:
+                if album["Genre"] == target_genre:
+                    display_album(album["Title"], album["Genre"], album["Year"], album["Artist"])
+
+        exit = input("\nWould you like another recommendation? (y/n) \n")
+        if exit.lower() == "n" or exit.lower() == "no":
+            break
+
 
 
 def matching_type(rec_type):
@@ -42,7 +50,7 @@ def matching_type(rec_type):
                 if mood not in available_types:
                     available_types.append(mood)
 
-    print("Great! What kind of genre are you after? ")
+    print("Great! What kind of " + rec_type.lower() + " are you after? ")
 
     while True:
         starting = input("Enter the first few letters and I'll show you what's available... ")
@@ -74,7 +82,7 @@ def display_welcome():
     print(" | '__/ _ \\/ __/ _ \\| '_ ` _ \\| '_ ` _ \\ / _ \\ '_ \\ / _` |/ _` | __| |/ _ \\| '_ ")
     print(" | | |  __/ (_| (_) | | | | | | | | | | |  __/ | | | (_| | (_| | |_| | (_) | | | |")
     print(" |_|  \\___|\\___\\___/|_|_|_| |_|_| |_| |_|\\___|_| |_|\\__,_|\\__,_|\\__|_|\\___/|_| |_|")
-    print("                     | |   (_) ")
+    print("                      | |   (_) ")
     print("  _ __ ___   __ _  ___| |__  _ _ __   ___ ")
     print(" | '_ ` _ \\ / _` |/ __| '_ \\| | '_ \\ / _ ")
     print(" | | | | | | (_| | (__| | | | | | | |  __/ ")

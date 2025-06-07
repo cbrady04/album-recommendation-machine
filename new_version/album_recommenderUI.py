@@ -40,7 +40,7 @@ class AlbumRecommenderUI():
 
         moods = self.recommender.get_total_moods()
 
-        Combo = ttk.Combobox(mood_frame, values=moods)
+        Combo = ttk.Combobox(mood_frame, values=sorted(moods))
         Combo.set("Pick an Option")
         Combo.pack(padx=5, pady=5)
 
@@ -55,9 +55,10 @@ class AlbumRecommenderUI():
 
         genres = self.recommender.get_total_genres()
 
-        Combo = ttk.Combobox(genre_frame, values=genres)
+        Combo = ttk.Combobox(genre_frame, values=sorted(genres))
         Combo.set("Pick an Option")
         Combo.pack(padx=5, pady=5)
+
 
 
 

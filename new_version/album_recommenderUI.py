@@ -1,5 +1,7 @@
 import tkinter as tk
+from tkinter import ttk
 
+from new_version import album_recommender
 from new_version.album_recommender import AlbumRecommender
 
 
@@ -29,8 +31,19 @@ class AlbumRecommenderUI():
         self.button2.pack()
 
     def on_mood_clicked(self):
-        #Display next frame and hide intro frame
-        pass
+        self.intro_frame.forget()
+        mood_frame = tk.Frame(self.root)
+        mood_frame.pack(fill=tk.BOTH, expand=True)
+
+        label_mood = tk.Label(mood_frame, text = "What kind of mood are you after?")
+        label_mood.pack()
+
+        moods = self.recommender.get_total_moods()
+
+        Combo = ttk.Combobox(mood_frame, values=moods)
+        Combo.set("Pick an Option")
+        Combo.pack(padx=5, pady=5)
+
 
     def on_genre_clicked(self):
         pass

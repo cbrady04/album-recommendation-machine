@@ -1,15 +1,15 @@
-import album_data
+from new_version import album_data
 import album
 
 class AlbumRecommender:
     albums = []
     for album_info in album_data.album_data:
         albums.append(album.Album(
-            title=album_info["title"],
-            artist=album_info["artist"],
-            year=album_info["year"],
-            genre=album_info["genre"],
-            moods=album_info["moods"]
+            title=album_info["Title"],
+            artist=album_info["Artist"],
+            year=album_info["Year"],
+            genre=album_info["Genre"],
+            moods=album_info["Moods"]
         ))
 
     def get_albums(self):

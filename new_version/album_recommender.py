@@ -15,8 +15,14 @@ class AlbumRecommender:
     def get_albums(self):
         return self.albums
 
+    def get_total_moods(self):
+        return list(set(mood for album_i in self.get_albums() for mood in album_i.get_moods()))
+
+    def get_total_genres(self):
+        return list(set(album_i.get_genre() for album_i in self.get_albums()))
+
     def select_mood(self, prompt):
-        total_moods = list(set(mood for album_i in self.get_albums() for mood in album_i.get_moods()))
+        total_moods = self.get_total_moods()
         matching_moods = [mood for mood in total_moods if mood.lower().startswith(prompt.lower())]
         return matching_moods
 

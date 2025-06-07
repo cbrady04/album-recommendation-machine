@@ -46,7 +46,18 @@ class AlbumRecommenderUI():
 
 
     def on_genre_clicked(self):
-        pass
+        self.intro_frame.forget()
+        genre_frame = tk.Frame(self.root)
+        genre_frame.pack(fill=tk.BOTH, expand=True)
+
+        label_mood = tk.Label(genre_frame, text="What kind of genre are you after?")
+        label_mood.pack()
+
+        genres = self.recommender.get_total_genres()
+
+        Combo = ttk.Combobox(genre_frame, values=genres)
+        Combo.set("Pick an Option")
+        Combo.pack(padx=5, pady=5)
 
 
 

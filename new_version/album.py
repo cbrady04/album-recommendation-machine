@@ -11,7 +11,8 @@ class Album:
 
     @override
     def __str__(self):
-        return self.__title
+        display = f"{self.__title} — {self.__artist} ({self.__year})"
+        return display
 
     def get_title(self):
         return self.__title

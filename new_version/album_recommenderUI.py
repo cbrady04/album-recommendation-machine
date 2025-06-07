@@ -8,6 +8,7 @@ from new_version.album_recommender import AlbumRecommender
 class AlbumRecommenderUI():
     def __init__(self, root):
         self.recommender = AlbumRecommender()
+        self.result_labels = []
 
         self.root = root
         self.root.title("Album Recommender")
@@ -65,16 +66,26 @@ class AlbumRecommenderUI():
         recommend_button.pack()
 
     def recommend_album_by_mood(self, mood, parent_frame):
+        for label in self.result_labels:
+            label.destroy()
+        self.result_labels.clear()
+
         albums = self.recommender.recommend_mood(mood)
         for album in albums:
             label = tk.Label(parent_frame, text=album)
             label.pack()
+            self.result_labels.append(label)
 
     def recommend_album_by_genre(self, genre, parent_frame):
+        for label in self.result_labels:
+            label.destroy()
+        self.result_labels.clear()
+
         albums = self.recommender.recommend_genre(genre)
         for album in albums:
             label = tk.Label(parent_frame, text=album)
             label.pack()
+            self.result_labels.append(label)
 
 
 

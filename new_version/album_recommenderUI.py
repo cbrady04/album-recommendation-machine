@@ -44,6 +44,8 @@ class AlbumRecommenderUI():
         Combo.set("Pick an Option")
         Combo.pack(padx=5, pady=5)
 
+        recommend_button = tk.Button(mood_frame, text="Recommend!", command=lambda: self.recommend_album_by_mood(Combo.get(), mood_frame))
+        recommend_button.pack()
 
     def on_genre_clicked(self):
         self.intro_frame.forget()
@@ -55,11 +57,24 @@ class AlbumRecommenderUI():
 
         genres = self.recommender.get_total_genres()
 
-        Combo = ttk.Combobox(genre_frame, values=sorted(genres))
-        Combo.set("Pick an Option")
-        Combo.pack(padx=5, pady=5)
+        self.genre_combo = ttk.Combobox(genre_frame, values=sorted(genres))
+        self.genre_combo.set("Pick an Option")
+        self.genre_combo.pack(padx=5, pady=5)
 
+        recommend_button = tk.Button(genre_frame, text="Recommend!", command=lambda: self.recommend_album_by_genre(self.genre_combo.get(), genre_frame))
+        recommend_button.pack()
 
+    def recommend_album_by_mood(self, mood, parent_frame):
+        albums = self.recommender.recommend_mood(mood)
+        for album in albums:
+            label = tk.Label(parent_frame, text=album)
+            label.pack()
+
+    def recommend_album_by_genre(self, genre, parent_frame):
+        albums = self.recommender.recommend_genre(genre)
+        for album in albums:
+            label = tk.Label(parent_frame, text=album)
+            label.pack()
 
 
 

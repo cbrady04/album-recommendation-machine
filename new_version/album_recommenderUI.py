@@ -22,7 +22,7 @@ class AlbumRecommenderUI():
         self.intro_frame = tk.Frame(self.root)
         self.intro_frame.pack(fill=tk.BOTH, expand=True)
 
-        self.label = tk.Label(self.intro_frame, text="Welcome to Album Recommender!")
+        self.label = tk.Label(self.intro_frame, text="Welcome to Album Recommender!", font=("Courier", 18, "bold"))
         self.label.pack()
 
         self.label2 = tk.Label(self.intro_frame, text="Would you like a recommendation based on genre or mood?")

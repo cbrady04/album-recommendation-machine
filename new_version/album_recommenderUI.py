@@ -18,7 +18,6 @@ class AlbumRecommenderUI():
 
         self.root.resizable(False, False)
 
-        self.root.geometry("400x400")
     def create_intro_frame(self):
         self.intro_frame = tk.Frame(self.root)
         self.intro_frame.pack(fill=tk.BOTH, expand=True)

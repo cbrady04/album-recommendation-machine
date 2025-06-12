@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 from PIL import Image, ImageTk
+import tkinter.font as tkFont
 
 from new_version import album_recommender
 from new_version.album_recommender import AlbumRecommender
@@ -8,8 +9,11 @@ from new_version.album_recommender import AlbumRecommender
 
 class AlbumRecommenderUI():
     def __init__(self, root):
+
         self.recommender = AlbumRecommender()
         self.result_labels = []
+
+        self.default_font = tkFont.Font(family='Courier', size=12, weight='bold')
 
 
         self.root = root
@@ -53,7 +57,7 @@ class AlbumRecommenderUI():
         self.home_frame = tk.Frame(self.root)
         self.home_frame.pack(fill=tk.BOTH, expand=True)
 
-        self.label2 = tk.Label(self.home_frame, text="Would you like a recommendation based on genre or mood?")
+        self.label2 = tk.Label(self.home_frame, text="Would you like a recommendation based on genre or mood?", font=self.default_font)
         self.label2.pack()
 
         self.button1 = tk.Button(self.home_frame, text="Mood", command=self.on_mood_clicked)
@@ -70,7 +74,7 @@ class AlbumRecommenderUI():
         back_button = tk.Button(mood_frame, text="Back", command=lambda: self.back_to_intro(mood_frame))
         back_button.pack()
 
-        label_mood = tk.Label(mood_frame, text = "What kind of mood are you after?")
+        label_mood = tk.Label(mood_frame, text = "What kind of mood are you after?", font=self.default_font)
         label_mood.pack()
 
         moods = self.recommender.get_total_moods()
@@ -90,7 +94,7 @@ class AlbumRecommenderUI():
         back_button = tk.Button(genre_frame, text="Back", command=lambda: self.back_to_intro(genre_frame))
         back_button.pack()
 
-        label_mood = tk.Label(genre_frame, text="What kind of genre are you after?")
+        label_mood = tk.Label(genre_frame, text="What kind of genre are you after?", font=self.default_font)
         label_mood.pack()
 
         genres = self.recommender.get_total_genres()

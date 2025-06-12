@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+from PIL import Image, ImageTk
 
 from new_version import album_recommender
 from new_version.album_recommender import AlbumRecommender
@@ -14,28 +15,55 @@ class AlbumRecommenderUI():
         self.root = root
         self.root.title("Album Recommender")
 
+        self.root.geometry("400x400")
+
         self.create_intro_frame()
+
 
         self.root.resizable(False, False)
 
+
     def create_intro_frame(self):
-        self.intro_frame = tk.Frame(self.root)
-        self.intro_frame.pack(fill=tk.BOTH, expand=True)
+        self.intro_frame = ttk.Frame(self.root)
+        self.intro_frame.pack(fill="both", expand=True)
 
-        self.label = tk.Label(self.intro_frame, text="Welcome to Album Recommender!", font=("Courier", 18, "bold"))
-        self.label.pack()
+        # Center container
+        center_frame = ttk.Frame(self.intro_frame)
+        center_frame.place(relx=0.5, rely=0.5, anchor="center")
 
-        self.label2 = tk.Label(self.intro_frame, text="Would you like a recommendation based on genre or mood?")
+        image = Image.open("images/image.png")
+        image = image.resize((300, 300), Image.Resampling.LANCZOS)
+        self.ascii_image = ImageTk.PhotoImage(image)
+
+        img_label = ttk.Label(center_frame, image=self.ascii_image)
+        img_label.pack(pady=(0, 20))  # Space between image and button
+
+        start_button = ttk.Button(center_frame, text="START", command=self.start_button_clicked)
+        start_button.pack(side="bottom")
+
+    def start_button_clicked(self):
+        # Hides start screen
+        self.intro_frame.destroy()
+
+        # Shows home screen
+        self.create_home_frame()
+
+
+    def create_home_frame(self):
+        self.home_frame = tk.Frame(self.root)
+        self.home_frame.pack(fill=tk.BOTH, expand=True)
+
+        self.label2 = tk.Label(self.home_frame, text="Would you like a recommendation based on genre or mood?")
         self.label2.pack()
 
-        self.button1 = tk.Button(self.intro_frame, text="Mood", command=self.on_mood_clicked)
+        self.button1 = tk.Button(self.home_frame, text="Mood", command=self.on_mood_clicked)
         self.button1.pack()
 
-        self.button2 = tk.Button(self.intro_frame, text="Genre", command=self.on_genre_clicked)
+        self.button2 = tk.Button(self.home_frame, text="Genre", command=self.on_genre_clicked)
         self.button2.pack()
 
     def on_mood_clicked(self):
-        self.intro_frame.pack_forget()
+        self.home_frame.pack_forget()
         mood_frame = tk.Frame(self.root)
         mood_frame.pack(fill=tk.BOTH, expand=True)
 
@@ -55,7 +83,7 @@ class AlbumRecommenderUI():
         recommend_button.pack()
 
     def on_genre_clicked(self):
-        self.intro_frame.pack_forget()
+        self.home_frame.pack_forget()
         genre_frame = tk.Frame(self.root)
         genre_frame.pack(fill=tk.BOTH, expand=True)
 
@@ -76,7 +104,7 @@ class AlbumRecommenderUI():
 
     def back_to_intro(self, current_frame):
         current_frame.destroy()
-        self.create_intro_frame()
+        self.create_home_frame()
 
     def recommend_album_by_mood(self, mood, parent_frame):
         for label in self.result_labels:

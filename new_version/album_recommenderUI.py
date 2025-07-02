@@ -19,7 +19,7 @@ class AlbumRecommenderUI():
         self.root = root
         self.root.title("Album Recommender")
 
-        self.root.geometry("400x400")
+        self.root.geometry("450x400")
 
         self.create_intro_frame()
 
@@ -58,13 +58,13 @@ class AlbumRecommenderUI():
         self.home_frame.pack(fill=tk.BOTH, expand=True)
 
         self.label2 = tk.Label(self.home_frame, text="Would you like a recommendation based on genre or mood?", font=self.default_font)
-        self.label2.pack()
+        self.label2.grid(row=0, column=0, columnspan=2, pady=(20, 10), padx = 20)
 
         self.button1 = tk.Button(self.home_frame, text="Mood", command=self.on_mood_clicked)
-        self.button1.pack()
+        self.button1.grid(row=1, column=0, padx=10, pady=10)
 
         self.button2 = tk.Button(self.home_frame, text="Genre", command=self.on_genre_clicked)
-        self.button2.pack()
+        self.button2.grid(row=1, column=1, padx=10, pady=10)
 
     def on_mood_clicked(self):
         self.home_frame.pack_forget()

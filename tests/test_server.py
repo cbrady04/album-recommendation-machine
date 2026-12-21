@@ -4,13 +4,15 @@ import unittest
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener
 
+from album_machine.recommender import Recommender
 from album_machine.server import make_server
+from tests import first_hundred
 
 
 class ServerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = make_server()
+        cls.server = make_server(machine=Recommender(first_hundred()))
         cls.browser = build_opener(ProxyHandler({}))
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
 

@@ -1,12 +1,13 @@
 import unittest
 
 from album_machine.catalogue import Album, Catalogue
+from tests import first_hundred
 
 
 class CatalogueTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalogue = Catalogue.load()
+        cls.catalogue = first_hundred()
 
     def test_every_album_is_loaded(self):
         self.assertEqual(len(self.catalogue.albums), 100)

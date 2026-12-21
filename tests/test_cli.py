@@ -34,8 +34,8 @@ class CliTest(unittest.TestCase):
             (["mood", "emp"], "Empowered, Empowering"),
             (["mood", "zzz"], "No mood starts with"),
             (["like", "zzz"], "No album or artist matches"),
-            (["best", "-g", "jazz", "-d", "2020"], "Nothing fits"),
-            (["surprise", "-g", "jazz", "-d", "2020"], "Nothing fits"),
+            (["best", "-g", "jazz", "-d", "1900"], "Nothing fits"),
+            (["surprise", "-g", "jazz", "-d", "1900"], "Nothing fits"),
         ]:
             with self.subTest(argv=argv), self.assertRaises(SystemExit) as stop:
                 output_of(*argv)

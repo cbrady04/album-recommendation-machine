@@ -1,9 +1,9 @@
 import random
 import unittest
 
-from album_machine.catalogue import Catalogue
 from album_machine.moodmap import MOODS
 from album_machine.recommender import Filters, Recommender, join
+from tests import first_hundred
 
 
 def numbers(picks):
@@ -13,7 +13,7 @@ def numbers(picks):
 class RecommenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalogue = Catalogue.load()
+        cls.catalogue = first_hundred()
         cls.machine = Recommender(cls.catalogue)
 
     def test_dropping_the_needle_on_an_album_picks_it_first(self):

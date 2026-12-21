@@ -59,11 +59,6 @@ def middle_of(moods):
     return (sum(x for x, _ in points) / len(points), sum(y for _, y in points) / len(points))
 
 
-def nearest_moods(point, count=3):
-    """The mood words closest to a point."""
-    return sorted(MOODS, key=lambda mood: distance(MOODS[mood], point))[:count]
-
-
 def place_albums(albums):
     """Work out where every album goes: {album number: (x, y)}."""
     centres = [middle_of(album.moods) for album in albums]

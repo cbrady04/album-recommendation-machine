@@ -1,5 +1,4 @@
-from new_version import album_data
-import album
+from new_version import album, album_data
 
 class AlbumRecommender:
     albums = []

@@ -6,10 +6,11 @@ import sys
 from album_machine.catalogue import Catalogue
 from album_machine.moodmap import MOODS
 from album_machine.recommender import Filters, Recommender
+from album_machine.server import serve
 
 
 class NoMatch(Exception):
-    """What was typed doesn't lead anywhere."""
+    """What was typed doesn't lead anywhere. The message says what to try instead."""
 
 
 def find(typed, options, kind):
@@ -47,7 +48,12 @@ def build_parser():
     parser = argparse.ArgumentParser(
         prog="album-machine", description="Recommends an album based on how you feel."
     )
-    commands = parser.add_subparsers(dest="command", metavar="command", required=True)
+    commands = parser.add_subparsers(dest="command", metavar="command")
+    parser.set_defaults(command="play", port=8100, no_browser=False)
+
+    play = commands.add_parser("play", help="open the machine in your browser (the default)")
+    play.add_argument("-p", "--port", type=int, default=8100)
+    play.add_argument("--no-browser", action="store_true", help="just print the address")
 
     mood = commands.add_parser("mood", parents=[filters, listing], help="albums that fit one or more moods")
     mood.add_argument("moods", nargs="+", metavar="mood")
@@ -78,6 +84,13 @@ def positive(text):
 
 
 def run(args):
+    if args.command == "play":
+        try:
+            serve(args.port, open_browser=not args.no_browser)
+        except OSError as problem:
+            raise NoMatch(f"Can't use port {args.port} ({problem.strerror}). Try --port 8101.")
+        return
+
     catalogue = Catalogue.load()
     machine = Recommender(catalogue)
 

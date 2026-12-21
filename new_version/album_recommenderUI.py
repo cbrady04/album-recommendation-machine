@@ -1,9 +1,8 @@
 import tkinter as tk
 from tkinter import ttk
-from PIL import Image, ImageTk
 import tkinter.font as tkFont
+from pathlib import Path
 
-from new_version import album_recommender
 from new_version.album_recommender import AlbumRecommender
 
 
@@ -35,15 +34,22 @@ class AlbumRecommenderUI():
         center_frame = ttk.Frame(self.intro_frame)
         center_frame.place(relx=0.5, rely=0.5, anchor="center")
 
-        image = Image.open("images/image.png")
-        image = image.resize((300, 300), Image.Resampling.LANCZOS)
-        self.ascii_image = ImageTk.PhotoImage(image)
-
-        img_label = ttk.Label(center_frame, image=self.ascii_image)
-        img_label.pack(pady=(0, 20))  # Space between image and button
+        self.create_title(center_frame).pack(pady=(0, 20))  # Space between title and button
 
         start_button = ttk.Button(center_frame, text="START", command=self.start_button_clicked)
         start_button.pack(side="bottom")
+
+    def create_title(self, parent):
+        # images/image.png was never committed, so fall back to plain text without it (or without Pillow)
+        image_path = Path(__file__).parent.parent / "images" / "image.png"
+        try:
+            from PIL import Image, ImageTk
+            image = Image.open(image_path).resize((300, 300), Image.Resampling.LANCZOS)
+        except (ImportError, OSError):
+            return ttk.Label(parent, text="Album\nRecommendation\nMachine", justify="center",
+                             font=("Courier", 28, "bold"))
+        self.ascii_image = ImageTk.PhotoImage(image)
+        return ttk.Label(parent, image=self.ascii_image)
 
     def start_button_clicked(self):
         # Hides start screen

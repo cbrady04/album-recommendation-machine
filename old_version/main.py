@@ -97,9 +97,9 @@ def select_type():
 
     while rec_type == None:
         rec_input = input("Would you like me to recommend based on mood or genre? ")
-        if rec_input[0].lower() == "m":
+        if rec_input.lower().startswith("m"):
             rec_type = "mood"
-        elif rec_input[0].lower() == "g":
+        elif rec_input.lower().startswith("g"):
             rec_type = "genre"
         else:
             print("Please enter either mood or genre. ")
@@ -107,4 +107,5 @@ def select_type():
     return rec_type
 
 
-main()
+if __name__ == "__main__":
+    main()

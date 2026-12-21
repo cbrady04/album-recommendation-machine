@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Album Recommendation Machine</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Album recommendation machine</h1>
+  </header>
+
+  <main>
+    <section id="map" tabindex="0" role="group" aria-label="Mood map. Use the arrow keys to move the needle.">
+      <canvas id="field" width="160" height="160" aria-hidden="true"></canvas>
+      <span class="edge top" aria-hidden="true">Charged</span>
+      <span class="edge bottom" aria-hidden="true">Still</span>
+      <span class="edge left" aria-hidden="true">Heavy</span>
+      <span class="edge right" aria-hidden="true">Light</span>
+      <div id="plot" aria-hidden="true">
+        <svg id="route" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline /></svg>
+      </div>
+    </section>
+
+    <section id="panel" aria-label="Recommendations">
+      <div id="modes" role="group" aria-label="Choose by">
+        <button type="button" data-mode="feel">Feel</button>
+        <button type="button" data-mode="mood">Moods</button>
+        <button type="button" data-mode="journey">Journey</button>
+      </div>
+
+      <div class="controls" data-for="feel">
+        <p>Put the needle where you are on the map.</p>
+        <button type="button" id="surprise">Surprise me</button>
+      </div>
+
+      <div class="controls" data-for="mood" hidden>
+        <label for="mood-search">What kind of mood are you after?</label>
+        <input id="mood-search" type="search" placeholder="Type the first few letters" autocomplete="off">
+        <div id="mood-chips" class="chips"></div>
+      </div>
+
+      <div class="controls" data-for="journey" hidden>
+        <div class="fields">
+          <label>I feel <select id="journey-from"></select></label>
+          <label>Take me to <select id="journey-to"></select></label>
+          <label>Albums <input id="journey-steps" type="number" min="2" max="12" value="5"></label>
+        </div>
+      </div>
+
+      <div class="fields filters">
+        <label>Genre <select id="genre"><option value="">Any</option></select></label>
+        <label>Decade <select id="decade"><option value="">Any</option></select></label>
+        <label class="check"><input id="hide-heard" type="checkbox"> <span>Hide albums I’ve heard <span id="heard-count"></span></span></label>
+      </div>
+
+      <h2 id="heading" aria-live="polite"></h2>
+      <div id="feature"></div>
+      <ol id="picks"></ol>
+    </section>
+  </main>
+</body>
+</html>

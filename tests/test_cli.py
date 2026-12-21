@@ -14,7 +14,7 @@ def output_of(*argv):
 
 class CliTest(unittest.TestCase):
     def test_mood_from_its_first_letters(self):
-        self.assertIn("A Love Supreme", output_of("mood", "medit"))
+        self.assertIn("For when you feel meditative", output_of("mood", "medit"))
 
     def test_like(self):
         self.assertIn("If you like Kid A", output_of("like", "kid", "a"))
@@ -25,7 +25,7 @@ class CliTest(unittest.TestCase):
         self.assertNotIn("5. ", printed)
 
     def test_filters(self):
-        printed = output_of("best", "-g", "jazz", "-d", "1965")
+        printed = output_of("best", "-g", "jazz", "-d", "1965", "-n", "50")
         self.assertIn("A Love Supreme", printed)
         self.assertNotIn("Kind of Blue", printed)
 

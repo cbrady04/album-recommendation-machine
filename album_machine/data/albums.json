@@ -72,7 +72,7 @@
   {"#": 71, "Year": 2022, "Title": "RENAISSANCE", "Artist": "Beyoncé", "Type": "Album", "Rating": 3.55, "Releases": 21, "Genre": "Pop", "Moods": ["Uplifting", "Empowering", "Danceable", "Sensual"]},
   {"#": 72, "Year": 1972, "Title": "Harvest", "Artist": "Neil Young", "Type": "Album", "Rating": 4.35, "Releases": 29, "Genre": "Folk Rock", "Moods": ["Chill", "Melancholy", "Reflective", "Earthy"]},
   {"#": 73, "Year": 1991, "Title": "Loveless", "Artist": "My Bloody Valentine", "Type": "Album", "Rating": 4.4, "Releases": 21, "Genre": "Shoegaze", "Moods": ["Experimental", "Dreamy", "Ethereal", "Melancholy"]},
-  {"#": 74, "Year": 2003, "Title": "The College Dropout", "Artist": "Kanye West", "Type": "Album", "Rating": 4.25, "Releases": 18, "Genre": "Hip Hop", "Moods": ["Reflective", "Ambitious", "Uplifting", "Confident"]},
+  {"#": 74, "Year": 2004, "Title": "The College Dropout", "Artist": "Kanye West", "Type": "Album", "Rating": 4.25, "Releases": 18, "Genre": "Hip Hop", "Moods": ["Reflective", "Ambitious", "Uplifting", "Confident"]},
   {"#": 75, "Year": 1968, "Title": "Lady Soul", "Artist": "Aretha Franklin", "Type": "Album", "Rating": 4.0, "Releases": 15, "Genre": "Soul", "Moods": ["Uplifting", "Soulful", "Passionate", "Empowering"]},
   {"#": 76, "Year": 1972, "Title": "Superfly", "Artist": "Curtis Mayfield", "Type": "Album + Soundtrack", "Rating": 4.25, "Releases": 22, "Genre": "Soul", "Moods": ["Uplifting", "Gritty", "Cool", "Empowering"]},
   {"#": 77, "Year": 1971, "Title": "Who’s Next", "Artist": "The Who", "Type": "Album", "Rating": 4.4, "Releases": 64, "Genre": "Rock", "Moods": ["Angsty", "Energetic", "Powerful", "Rebellious"]},
